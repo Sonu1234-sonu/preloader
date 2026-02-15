@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply m-0 p-0 box-border;
+  }
+  html,
+  body,
+  #root {
+    @apply w-full h-full overflow-hidden bg-[#0a0a0a];
+  }
+  body {
+    @apply font-sans;
+  }
+}
+
+/* Preloader vignette – dynamic opacity via inline style */
+.preloader-vignette {
+  @apply absolute inset-0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(0, 0, 0, calc(var(--vignette, 0) * 0.9)) 100%
+  );
+  opacity: var(--vignette, 0);
+  transition: opacity 0.1s linear;
+}
